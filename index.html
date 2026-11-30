@@ -412,6 +412,20 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
 .ddone b{font-family:var(--display);font-weight:400;font-size:64px;line-height:1;color:var(--road)}
 .cta .due{font-size:12px;font-weight:700;background:var(--h-teal);color:var(--h-bg);border-radius:999px;padding:1px 8px}
 .navdue{font-size:11px;font-weight:700;background:var(--alert);color:#fff;border-radius:999px;padding:0 7px;margin-left:2px}
+.region .plate-head{grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end}
+.region .plate-head>*:not(.rloc){grid-column:1}
+.rloc{grid-column:2;grid-row:1 / span 3;margin:0;width:min(300px,38vw);display:grid;gap:6px}
+.rloc svg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.rloc .sea{fill:var(--ocean)}
+.rloc path,.rloc circle{vector-effect:non-scaling-stroke;stroke:var(--card);stroke-width:.6;stroke-linejoin:round}
+.rloc .out{fill:var(--land)}
+.rloc .in{fill:color-mix(in srgb,var(--plate) 45%,var(--land))}
+.rloc .k{fill:var(--road);stroke:var(--card);stroke-width:1;cursor:pointer}
+.rloc .k:hover{fill:var(--ink)}
+.rloc figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12px;color:var(--muted)}
+.rloc .sw{display:inline-block;width:10px;height:10px;border-radius:3px}
+.rloc .sw.in{background:color-mix(in srgb,var(--plate) 45%,var(--land))}.rloc .sw.k{background:var(--road);margin-left:8px}
+@media (max-width:560px){.region .plate-head{grid-template-columns:minmax(0,1fr)}.rloc{grid-column:1;grid-row:auto;width:100%}}
 </style>
 
 <div class="wrap">
@@ -1060,12 +1074,101 @@ var WM = (function () {
     });
     EXTRA.forEach(function (x) { if (!cov[x[0]]) cov[x[0]] = x[1]; });
     land.appendChild(frag);
+    window.WORLD_ROWS = rows; if (window.locatorLoad) locatorLoad(rows);
     var w = document.getElementById('wmWait'); if (w) w.remove();
     ready = true; paint();
     zoomable(svg, 'wIn', 'wOut', 'wReset', 8);
   }).catch(function () { var w = document.getElementById('wmWait'); if (w) w.textContent = 'The map could not load.'; });
   return { show: setView };
 })();
+
+/* ---------- locator maps: each region on the Regions page gets a small map with the region shaded ---------- */
+var drawLocators = (function () {
+  var R = {
+    'Europe': ['Albania','Armenia','Austria','Azerbaijan','Belarus','Belgium','Bosnia and Herzegovina','Bulgaria','Croatia','Cyprus','Northern Cyprus','Czechia','Denmark','Estonia','Faroe Islands','Finland','France','Georgia','Germany','Greece','Guernsey','Hungary','Iceland','Ireland','Isle of Man','Italy','Jersey','Kosovo','Latvia','Lithuania','Luxembourg','Malta','Moldova','Montenegro','Netherlands','North Macedonia','Norway','Poland','Portugal','Romania','Russia','Serbia','Slovakia','Slovenia','Spain','Sweden','Switzerland','Ukraine','United Kingdom','Åland'],
+    'Middle East': ['Israel','Palestine','Jordan','Lebanon','Syria','Iraq','Iran','Kuwait','Saudi Arabia','Bahrain','Qatar','United Arab Emirates','Oman','Yemen','Turkey'],
+    'Africa': ['Algeria','Angola','Benin','Botswana','Burkina Faso','Burundi','Cabo Verde','Cameroon','Central African Republic','Chad','Comoros','DR Congo','Djibouti','Egypt','Equatorial Guinea','Eritrea','Eswatini','Ethiopia','Gabon','Gambia','Ghana','Guinea','Guinea-Bissau',"Côte d'Ivoire",'Kenya','Lesotho','Liberia','Libya','Madagascar','Malawi','Mali','Mauritania','Mauritius','Morocco','Mozambique','Namibia','Niger','Nigeria','Republic of the Congo','Rwanda','São Tomé and Principe','Saint Helena','Senegal','Seychelles','Sierra Leone','Somalia','Somaliland','South Africa','South Sudan','Sudan','Tanzania','Togo','Tunisia','Uganda','Western Sahara','Zambia','Zimbabwe'],
+    'South Asia': ['Afghanistan','Bangladesh','Bhutan','India','Maldives','Nepal','Pakistan','Sri Lanka','Siachen Glacier','British Indian Ocean Territory'],
+    'Southeast Asia': ['Brunei','Cambodia','Indonesia','Laos','Malaysia','Myanmar','Philippines','Singapore','Thailand','Timor-Leste','Vietnam','Christmas Island'],
+    'East Asia': ['China','Hong Kong','Japan','Mongolia','North Korea','South Korea','Taiwan'],
+    'Central Asia': ['Kazakhstan','Kyrgyzstan','Tajikistan','Turkmenistan','Uzbekistan'],
+    'Oceania': ['Australia','New Zealand','Papua New Guinea','Fiji','Solomon Islands','Vanuatu','New Caledonia','Samoa','American Samoa','Tonga','Kiribati','Marshall Islands','Micronesia','Nauru','Palau','Guam','Northern Mariana Islands','Cook Islands','Niue','Norfolk Island','French Polynesia','Wallis and Futuna','Pitcairn Islands'],
+    'North America': ['Canada','United States','Mexico','Greenland','Bermuda','St Pierre and Miquelon'],
+    'Central America & Caribbean': ['Belize','Costa Rica','El Salvador','Guatemala','Honduras','Nicaragua','Panama','Cuba','Haiti','Dominican Republic','Jamaica','Bahamas','Puerto Rico','US Virgin Islands','British Virgin Islands','Cayman Islands','Turks and Caicos Islands','Anguilla','Antigua and Barbuda','Barbados','Dominica','Grenada','Montserrat','St Kitts and Nevis','St Lucia','St Vincent and the Grenadines','Trinidad and Tobago','Aruba','Curaçao','Sint Maarten','Saint Martin','Saint Barthélemy'],
+    'South America': ['Argentina','Bolivia','Brazil','Chile','Colombia','Ecuador','Guyana','Paraguay','Peru','Suriname','Uruguay','Venezuela','Falkland Islands','South Georgia']
+  };
+  /* countries left out when framing the view, so one far-flung piece doesn't zoom the map out */
+  var NOFRAME = { 'Europe': ['Russia'], 'Oceania': ['Samoa','American Samoa','Tonga','Kiribati','Marshall Islands','Micronesia','Nauru','Palau','Guam','Northern Mariana Islands','Cook Islands','Niue','French Polynesia','Wallis and Futuna','Pitcairn Islands'], 'South America': ['South Georgia'], 'South Asia': ['British Indian Ocean Territory','Maldives'], 'Africa': ['Saint Helena','Cabo Verde','Seychelles','Mauritius'] };
+  var shapes = null, W = 360, H = 200, NS = 'http://www.w3.org/2000/svg';
+  function boxes(rows) {
+    return rows.map(function (r) {
+      var n = r[0], g = r[2], all = [1e9, 1e9, -1e9, -1e9], main = null, mainA = -1;
+      if (typeof g !== 'string') { var x = +g[0], y = +g[1]; return { n: n, g: g, all: [x - 2, y - 2, x + 2, y + 2], main: [x - 2, y - 2, x + 2, y + 2] }; }
+      g.split('M').forEach(function (sp) {
+        if (!sp) return; var b = [1e9, 1e9, -1e9, -1e9], m, re = /(-?[\d.]+),(-?[\d.]+)/g;
+        while ((m = re.exec(sp))) { var px = +m[1], py = +m[2]; if (px < b[0]) b[0] = px; if (py < b[1]) b[1] = py; if (px > b[2]) b[2] = px; if (py > b[3]) b[3] = py; }
+        if (b[0] > b[2]) return;
+        all = [Math.min(all[0], b[0]), Math.min(all[1], b[1]), Math.max(all[2], b[2]), Math.max(all[3], b[3])];
+        var a = (b[2] - b[0]) * (b[3] - b[1]); if (a > mainA) { mainA = a; main = b; }
+      });
+      return { n: n, g: g, all: all, main: main || all };
+    });
+  }
+  function frame(region) {
+    var skip = NOFRAME[region] || [], b = [1e9, 1e9, -1e9, -1e9], any = false;
+    shapes.forEach(function (s) {
+      if (R[region].indexOf(s.n) < 0 || skip.indexOf(s.n) >= 0) return;
+      any = true; var m = s.main; b = [Math.min(b[0], m[0]), Math.min(b[1], m[1]), Math.max(b[2], m[2]), Math.max(b[3], m[3])];
+    });
+    if (!any) return [0, 0, 1200, 605];
+    var w = b[2] - b[0], h = b[3] - b[1], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    w = Math.max(w * 1.25, 60); h = Math.max(h * 1.25, 34);
+    if (w / h > W / H) h = w * H / W; else w = h * W / H;
+    return [cx - w / 2, cy - h / 2, w, h];
+  }
+  function slugOf(s) { return String(s || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function draw() {
+    if (!shapes) return;
+    document.querySelectorAll('#regionList .region').forEach(function (sec) {
+      var name = sec.querySelector('h2').textContent.trim(); if (!R[name]) return;
+      var head = sec.querySelector('.plate-head'), have = {};
+      sec.querySelectorAll(':scope > .country').forEach(function (c) { have[c.querySelector('h3').textContent.trim()] = c.id; });
+      var key = name + '|' + Object.keys(have).sort().join(','), old = head.querySelector('.rloc');
+      if (old && old.dataset.key === key) return;
+      if (old) old.remove();
+      var v = frame(name), fig = document.createElement('figure'); fig.className = 'rloc'; fig.dataset.key = key;
+      var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', v.join(' ')); svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', 'Map of ' + name + (Object.keys(have).length ? ', with ' + Object.keys(have).join(', ') + ' marked' : ''));
+      var sea = document.createElementNS(NS, 'rect'); sea.setAttribute('x', v[0]); sea.setAttribute('y', v[1]); sea.setAttribute('width', v[2]); sea.setAttribute('height', v[3]); sea.setAttribute('class', 'sea'); svg.appendChild(sea);
+      var dotR = v[2] / 90, front = [];
+      shapes.forEach(function (s) {
+        var a = s.all; if (a[2] < v[0] || a[0] > v[0] + v[2] || a[3] < v[1] || a[1] > v[1] + v[3]) return;
+        var inR = R[name].indexOf(s.n) >= 0, clue = inR && have[s.n];
+        var el = document.createElementNS(NS, typeof s.g === 'string' ? 'path' : 'circle');
+        if (typeof s.g === 'string') el.setAttribute('d', s.g); else { el.setAttribute('cx', s.g[0]); el.setAttribute('cy', s.g[1]); el.setAttribute('r', dotR); }
+        el.setAttribute('class', clue ? 'k' : inR ? 'in' : 'out');
+        if (clue) {
+          var t = document.createElementNS(NS, 'title'); t.textContent = s.n + ': jump to its clues'; el.appendChild(t);
+          el.addEventListener('click', function () { location.hash = have[s.n]; });
+          front.push(el);
+        } else svg.appendChild(el);
+      });
+      front.forEach(function (el) { svg.appendChild(el); });
+      fig.appendChild(svg);
+      var cap = document.createElement('figcaption'), n = Object.keys(have).filter(function (k) { return R[name].indexOf(k) >= 0; }).length;
+      cap.innerHTML = '<i class="sw in"></i>' + 'Region <i class="sw k"></i>';
+      cap.appendChild(document.createTextNode(n === 1 ? 'Country with clues' : 'Countries with clues'));
+      fig.appendChild(cap);
+      head.appendChild(fig);
+    });
+  }
+  function load(rows) { shapes = boxes(rows); draw(); }
+  if (window.WORLD_ROWS) load(window.WORLD_ROWS);
+  window.locatorLoad = load;
+  return draw;
+})();
+var _organise = organiseRegions;
+organiseRegions = function () { _organise(); drawLocators(); };
 
 
 
