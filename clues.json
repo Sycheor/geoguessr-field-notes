@@ -1,0 +1,210 @@
+[
+ {
+  "id": "f2fromzl4x0zkd9n5u2p",
+  "clueType": "Signs & language",
+  "country": "Canada",
+  "createdAt": 1793908603928,
+  "details": [
+   "Rules out the U.S., which uses \"SPEED LIMIT\" wording.",
+   "Sign is white with a black border and black text; speeds are in km/h, with no unit shown.",
+   "Some other places may use similar wording, so confirm with other clues (e.g. French signs in Quebec use a different layout)."
+  ],
+  "images": [
+   "clues/cd0ee1b759af07b277fd731961589a56.png"
+  ],
+  "lookFor": "Speed limit signs reading \"MAXIMUM\" above the number (in km/h) point to Canada; the U.S. uses \"SPEED LIMIT\".",
+  "meta": false,
+  "part": "region",
+  "region": "North America",
+  "reliability": "strong",
+  "sourceName": "Plonkit: Canada",
+  "sourceUrl": "https://www.plonkit.net/canada"
+ },
+ {
+  "id": "1ww9as47iuhko8828gwu",
+  "clueType": "Google car & camera",
+  "country": "Jordan",
+  "createdAt": 1793910461050,
+  "details": [
+   "Look down at the rear of the car at the bottom of the view.",
+   "Jordan shares its road lines with Israel and the UAE, so the car is the deciding clue."
+  ],
+  "images": [
+   "clues/8fdcb74f5ac2fabc936fdfd135f9010b.png"
+  ],
+  "lookFor": "A black Google car with no antenna on the back points strongly to Jordan.",
+  "meta": true,
+  "part": "region",
+  "region": "Middle East",
+  "reliability": "strong",
+  "sourceName": "Plonkit: Jordan",
+  "sourceUrl": "https://www.plonkit.net/jordan"
+ },
+ {
+  "id": "3b2qrrw5h4l1wnmatj5h",
+  "clueType": "Road lines",
+  "country": "Jordan",
+  "createdAt": 1793910461050,
+  "details": [
+   "The same pattern appears in Israel and the UAE.",
+   "Confirm with another clue, such as the black Google car."
+  ],
+  "images": [],
+  "lookFor": "Yellow outer lines with white centre lines, on roads driving on the right, are common in Jordan.",
+  "meta": false,
+  "part": "region",
+  "region": "Middle East",
+  "reliability": "hint",
+  "sourceName": "Plonkit: Jordan",
+  "sourceUrl": "https://www.plonkit.net/jordan"
+ },
+ {
+  "id": "kj9zjxmyyqe84iqc5q13",
+  "captions": [
+   "Generations 1–4",
+   "Shitcam",
+   "Lowcam",
+   "Smallcam"
+  ],
+  "clueType": "Google car & camera",
+  "country": "",
+  "createdAt": 1793911242809,
+  "details": [
+   "Generations: Gen 2 has round blurs over the car and sky, Gen 3 looks dull and grey, Gen 4 is sharp and vivid. Gen 1 rarely appears.",
+   "Shitcam: low resolution with a wide round car blur. Main camera in India; also common in Nigeria, Cambodia and Ecuador.",
+   "Lowcam: low vantage point (roadside crops look tall) and an extra-wide car blur. Switzerland, Liechtenstein, Japan, and Sri Lanka's Gen 4. Unlike Gen 2, the sky isn't blurred.",
+   "Smallcam (since late 2024): Gen 4 quality, mounted lower, with a solid round blur that has a small bump at the front. An antenna can show in South Africa, the car front in Hawaii."
+  ],
+  "images": [
+   "clues/5a72e37696d8797e1f7febc63ce149d0.png",
+   "clues/42e2ffbb7cf4344c8a48cd3f00a1749b.png",
+   "clues/0875ed3add99e965ee610d47fa6dadc5.png",
+   "clues/51a069802b619c53734831f8ad68318d.png"
+  ],
+  "lookFor": "The camera narrows the country: check the image quality, the shape of the car blur and how high the camera sits.",
+  "meta": true,
+  "part": "general",
+  "region": "",
+  "reliability": "hint"
+ },
+ {
+  "id": "1atr1dk4hv4sp7ate014",
+  "clueType": "Signs & language",
+  "country": "Denmark",
+  "createdAt": 1793911689919,
+  "details": [
+   "Unique to Denmark, so it settles the country on its own."
+  ],
+  "images": [
+   "clues/2b1b9af90707092f4379d1b5378726cd.png"
+  ],
+  "lookFor": "A signpost whose pipe frame bends up and around the top of the sign points to Denmark.",
+  "meta": false,
+  "part": "region",
+  "region": "Europe",
+  "reliability": "giveaway",
+  "sourceName": "Plonkit: Denmark",
+  "sourceUrl": "https://www.plonkit.net/denmark"
+ },
+ {
+  "id": "fi5yjcol2kcjph81kxgj",
+  "clueType": "Signs & language",
+  "country": "United States",
+  "createdAt": 1793913224500,
+  "details": [
+   "White rectangular sign with a black border and black text.",
+   "Rules out Canada, whose English signs read \"MAXIMUM\" in km/h."
+  ],
+  "images": [
+   "clues/3aed7a6b3192e48f9b22eaf5913f6c3d.png"
+  ],
+  "lookFor": "Speed limit signs reading \"SPEED LIMIT\" above the number (in mph) point to the United States; Canada uses \"MAXIMUM\".",
+  "meta": false,
+  "part": "region",
+  "region": "North America",
+  "reliability": "strong",
+  "sourceName": "Plonkit: United States",
+  "sourceUrl": "https://www.plonkit.net/united-states"
+ },
+ {
+  "id": "ffc3xqf1e5kv5hrijsur",
+  "clueType": "Poles",
+  "country": "Poland",
+  "createdAt": 1793913401959,
+  "details": [
+   "Hungary and Romania have similar holey poles, but there the holes run the full length.",
+   "Check where the holes end before committing."
+  ],
+  "images": [
+   "clues/e6c6b46c4508eee49f64675c04d5f248.png"
+  ],
+  "lookFor": "Concrete poles with a column of small holes that stop short of the top and bottom point to Poland.",
+  "meta": false,
+  "part": "region",
+  "region": "Europe",
+  "reliability": "strong",
+  "sourceName": "Plonkit: Poland",
+  "sourceUrl": "https://www.plonkit.net/poland",
+  "drillText": true
+ },
+ {
+  "id": "49ie44x9baz3srohboua",
+  "clueType": "Plates",
+  "country": "Malaysia",
+  "createdAt": 1793913508550,
+  "details": [
+   "Indonesia also has black plates, but blurred ones show three white sections.",
+   "Readable even when the plate is blurred."
+  ],
+  "images": [
+   "clues/7f2d02da85bd82c0efb63ac67bf4e111.png"
+  ],
+  "lookFor": "Black licence plates whose blur shows two white sections point to Malaysia.",
+  "meta": false,
+  "part": "region",
+  "region": "Southeast Asia",
+  "reliability": "strong",
+  "sourceName": "Plonkit: Malaysia",
+  "sourceUrl": "https://www.plonkit.net/malaysia",
+  "drillText": true
+ },
+ {
+  "id": "go659781lou5spz114b0",
+  "clueType": "Google car & camera",
+  "country": "Kyrgyzstan",
+  "createdAt": 1793913577882,
+  "details": [
+   "Coverage was taken in winter: bare trees, drab landscape and snow in many areas."
+  ],
+  "images": [
+   "clues/4bf7dd1424824893dd10a0c2f3e683bb.png"
+  ],
+  "lookFor": "A silver Google car with four visible roof bars points to Kyrgyzstan.",
+  "meta": true,
+  "part": "region",
+  "region": "Central Asia",
+  "reliability": "giveaway",
+  "sourceName": "Plonkit: Kyrgyzstan",
+  "sourceUrl": "https://www.plonkit.net/kyrgyzstan"
+ },
+ {
+  "id": "an4ve0hdihxlmbg356dc",
+  "clueType": "Google car & camera",
+  "country": "Dominican Republic",
+  "createdAt": 1793913710895,
+  "details": [
+   "Only Santo Domingo and Santiago de los Caballeros are covered.",
+   "Guatemala and Curaçao have similar cars, but without the thick black stripes."
+  ],
+  "images": [
+   "clues/c4717cf771b6cfa2f5c31b3deef574b1.png"
+  ],
+  "lookFor": "A white-fronted Google car with a roof rack of thick black rubber stripes points to the Dominican Republic.",
+  "meta": true,
+  "part": "region",
+  "region": "Central America & Caribbean",
+  "reliability": "giveaway",
+  "sourceName": "Plonkit: Dominican Republic",
+  "sourceUrl": "https://www.plonkit.net/dominican-republic"
+ }
+]
