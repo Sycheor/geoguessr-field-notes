@@ -1,5 +1,25 @@
 [
  {
+  "id": "israel-yellow-plates",
+  "part": "region",
+  "region": "Middle East",
+  "country": "Israel",
+  "clueType": "Plates",
+  "reliability": "strong",
+  "meta": false,
+  "lookFor": "Yellow plates on the front and back of cars point to Israel.",
+  "details": [
+   "Blue strip on the left with the Israeli flag and \"IL\".",
+   "Black numbers split by dashes, like 12-345-90."
+  ],
+  "images": [
+   "img/israel-yellow-plates.png"
+  ],
+  "sourceName": "Plonkit: Israel & the West Bank",
+  "sourceUrl": "https://www.plonkit.net/israel-west-bank",
+  "createdAt": 1793907000000
+ },
+ {
   "id": "f2fromzl4x0zkd9n5u2p",
   "clueType": "Signs & language",
   "country": "Canada",
